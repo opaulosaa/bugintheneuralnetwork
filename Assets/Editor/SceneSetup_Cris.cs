@@ -315,7 +315,7 @@ public static partial class SceneSetup
         "Puzzle 1 · Escrivaninha: monte a fila de prioridade de hoje.\n" +
         "Puzzle 2 · Mural: faça o laço de pensamento terminar.\n" +
         "Puzzle 3 · Celular: ajuste as regras do firewall.\n" +
-        "Puzzle 4 · Notebook: desfaça o deadlock.\n" +
+        "Puzzle 4 · Notebook: divida a apresentação até caber.\n" +
         "Puzzle 5 · Sacos de lixo: rode o coletor de lixo.\n" +
         "Cada puzzle resolvido arruma uma parte do quarto. Depois dos cinco, abra a Cortina.\n\n" +
         "A Vontade é a luz em volta de Cris: sobe quando você avança e desce com erros. " +
@@ -382,7 +382,7 @@ public static partial class SceneSetup
         if (obj == null) obj = new GameObject("ArrumacaoQuarto");
         var arr = obj.GetComponent<ArrumacaoQuarto>();
         if (arr == null) arr = obj.AddComponent<ArrumacaoQuarto>();
-        var p4 = Object.FindFirstObjectByType<PuzzleDeadlock>();
+        var p4 = Object.FindFirstObjectByType<PuzzleDividirConquistar>();
         var p5 = Object.FindFirstObjectByType<PuzzleColetorLixo>();
         bool cinco = p4 != null && p5 != null;
         arr.grupos = cinco

@@ -114,6 +114,7 @@ public class TesteAutomaticoCris : MonoBehaviour
         Info("Células alcançáveis a pé: " + alcancaveis.Count + " de " + livres + " livres (grade de 10 cm)");
 
         var puzzles = new List<Interactable>(FindObjectsByType<Interactable>(FindObjectsSortMode.None));
+        puzzles.RemoveAll(i => i is RemedioMesa || i is PetBit);   // extras de dezembro: não são puzzles
         puzzles.Sort((a, b) => string.Compare(a.GetType().Name, b.GetType().Name, System.StringComparison.Ordinal));
         int esperados = (StoryState.Instance != null ? StoryState.Instance.totalPuzzles : 3) + 1;
         Checar(puzzles.Count == esperados, esperados + " objetos interativos na cena (encontrados: " + puzzles.Count + ")");
@@ -142,7 +143,7 @@ public class TesteAutomaticoCris : MonoBehaviour
             p1.Clicar(3);   // "Ensaiar" vence antes, mas depende dos slides
             Checar(gm == null || gm.vontade < v0, "Puzzle 1: tarefa bloqueada tira Vontade (" + v0 + " → " + (gm != null ? gm.vontade : 0f) + ")");
             var ordem = p1.OrdemCerta();
-            Checar(!ordem.Contains(5), "Puzzle 1: a prova de Redes não entra na fila de hoje");
+            Checar(!ordem.Contains(5), "Puzzle 1: estudar para a prova não entra na fila de hoje");
             foreach (int t in ordem) p1.Clicar(t);
             yield return new WaitForSeconds(2.8f);
             Checar(story != null && story.puzzle1Concluido, "Puzzle 1: concluído seguindo a fila (" + string.Join(", ", ordem) + ")");
@@ -177,19 +178,26 @@ public class TesteAutomaticoCris : MonoBehaviour
             Checar(story != null && story.puzzle3Concluido, "Puzzle 3: concluído com as regras na ordem certa");
         }
 
-        var p4 = FindFirstObjectByType<PuzzleDeadlock>();
+        var p4 = FindFirstObjectByType<PuzzleDividirConquistar>();
         if (p4 != null)
         {
             yield return Interagir(p4, pontos, "play_4b_puzzle4.png");
             Checar(p4.painel != null && p4.painel.activeInHierarchy, "Puzzle 4: painel abre ao interagir");
-            p4.Cortar(4);   // espera irreal, mas só de um dos ciclos
             p4.Executar();
-            yield return new WaitForSeconds(1.6f);
-            Checar(story == null || !story.Concluido(4), "Puzzle 4: cortar só a espera do descanso ainda deixa um ciclo");
-            p4.Cortar(4); p4.Cortar(0);   // devolve e corta a espera que está nos dois ciclos
+            yield return new WaitForSeconds(0.5f);
+            Checar(story == null || !story.Concluido(4), "Puzzle 4: executar sem dividir não conclui (falta caso base)");
+            int raiz = p4.ProximaParaDividir();
+            p4.Dividir(raiz, (p4.JeitoCerto(raiz) + 1) % 3);   // um jeito errado
+            Checar(p4.ProximaParaDividir() == raiz, "Puzzle 4: o jeito errado não divide a tarefa");
+            for (int guarda = 0; guarda < 10 && p4.ProximaParaDividir() >= 0; guarda++)
+            {
+                int t = p4.ProximaParaDividir();
+                p4.Dividir(t, p4.JeitoCerto(t));
+            }
+            Checar(p4.ProximaParaDividir() < 0, "Puzzle 4: com os jeitos certos, tudo cabe no caso base");
             p4.Executar();
-            yield return new WaitForSeconds(5f);
-            Checar(story != null && story.Concluido(4), "Puzzle 4: deadlock desfeito");
+            yield return new WaitForSeconds(8f);
+            Checar(story != null && story.Concluido(4), "Puzzle 4: recursão executada, apresentação dividida");
         }
 
         var p5 = FindFirstObjectByType<PuzzleColetorLixo>();
@@ -341,19 +349,8 @@ public class TesteAutomaticoCris : MonoBehaviour
     }
 
     // Mesma regra do ProximityInteractor: entre os interativos dentro do raio, o de transform mais perto.
-    Interactable EscolhidoEm(Vector3 pos)
-    {
-        Interactable melhor = null;
-        float menor = float.MaxValue;
-        foreach (var col in Physics.OverlapSphere(pos, interactor.raioInteracao, interactor.camadaInteragiveis))
-        {
-            var it = col.GetComponent<Interactable>();
-            if (it == null) continue;
-            float d = Vector3.Distance(pos, col.transform.position);
-            if (d < menor) { menor = d; melhor = it; }
-        }
-        return melhor;
-    }
+    // Mesma regra do jogo (ProximityInteractor.EscolherEm).
+    Interactable EscolhidoEm(Vector3 pos) { return interactor.EscolherEm(pos); }
 
     bool MelhorPonto(List<Vector3> alcancaveis, Interactable alvo, out Vector3 ponto)
     {

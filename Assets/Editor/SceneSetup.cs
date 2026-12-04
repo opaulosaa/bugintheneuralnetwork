@@ -108,7 +108,7 @@ public static partial class SceneSetup
 
         // ---------- Painel Puzzle 1: fila de prioridade ----------
         GameObject painel1 = CriarPainel(canvasObj.transform, "Painel_Puzzle1", TEXTO_PUZZLE1);
-        string[] labelsP1 = { "Estudar para a prova de Redes", "Corrigir o bug do projeto", "Dormir", "Comer algo", "Ensaiar a apresentação" };
+        string[] labelsP1 = { "Estudar para a prova", "Corrigir o bug do projeto", "Dormir", "Comer algo", "Ensaiar a apresentação" };
         int[] ordemP1 = { 3, 1, 4, 0, 2 };
         var postIts = new PuzzlePriorityQueue.PostIt[5];
         for (int i = 0; i < 5; i++)
@@ -537,7 +537,7 @@ public static partial class SceneSetup
         {
             var ordem = new System.Collections.Generic.Dictionary<string, int> {
                 { "Comer algo", 0 }, { "Corrigir o bug do projeto", 1 }, { "Ensaiar a apresentação", 2 },
-                { "Estudar para a prova de Redes", 3 }, { "Dormir", 4 } };
+                { "Estudar para a prova", 3 }, { "Dormir", 4 } };
             foreach (var pi in p1.postIts)
             {
                 string t = pi.botao.GetComponentInChildren<Text>().text;

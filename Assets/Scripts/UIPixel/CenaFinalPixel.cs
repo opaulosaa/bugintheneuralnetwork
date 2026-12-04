@@ -151,7 +151,8 @@ public class CenaFinalPixel : MonoBehaviour
         raiz.localScale = Vector3.one;
 
         // Cris, curvado, parado no meio.
-        var cris = NovaPessoa("Cris", Color.white, 0f);
+        // Cris com um toque da cor escolhida no menu (azul ou rosa).
+        var cris = NovaPessoa("Cris", Color.Lerp(Color.white, PersonagemEscolhido.CorCorpo(), 0.55f), 0f);
         var animCris = StartCoroutine(Quadros(cris, pessoaCansado, 2.5f));
         yield return Digitar(textoAntes);
         yield return new WaitForSecondsRealtime(0.8f);

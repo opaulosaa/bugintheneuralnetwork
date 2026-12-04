@@ -12,6 +12,9 @@ public class Interactable : MonoBehaviour
     [Tooltip("Se falso, o jogador vê o objeto mas não consegue interagir ainda")]
     public bool interagivel = true;
 
+    [Tooltip("Desempate quando dois objetos estão perto: metros descontados da distância (negativo = perde para os outros).")]
+    public float prioridade = 0f;
+
     public virtual void Interagir()
     {
         // Sobrescrito pelos scripts dos puzzles (PuzzlePriorityQueue, PuzzleLoop, etc.)

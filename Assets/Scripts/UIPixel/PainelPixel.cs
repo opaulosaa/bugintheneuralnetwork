@@ -176,7 +176,7 @@ public static class FontesPixel
         foreach (var f in Resources.FindObjectsOfTypeAll<Font>())
         {
             if (f == null || f.material == null || f.material.mainTexture == null) continue;
-            if (f.name.Contains("VT323") || f.name.Contains("PressStart2P"))
+            if (f.name.Contains("Jersey15") || f.name.Contains("Silkscreen") || f.name.Contains("VT323") || f.name.Contains("PressStart2P"))
                 f.material.mainTexture.filterMode = FilterMode.Point;
         }
     }
