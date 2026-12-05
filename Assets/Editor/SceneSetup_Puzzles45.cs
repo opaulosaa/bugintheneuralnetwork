@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using UnityEditor;
 
 // ======================= PUZZLES 4 E 5 E CENA FINAL =======================
-//  - Puzzle 4 (Deadlock): uma mesinha com um notebook num canto livre do quarto, longe dos outros puzzles.
+//  - Puzzle 4 (Dividir e conquistar; antes era Deadlock): uma mesinha com um notebook num canto livre do quarto, longe dos outros puzzles.
 //  - Puzzle 5 (Coletor de lixo): nos sacos de lixo mais afastados dos outros puzzles.
 //  - Painéis 4 e 5 copiados do painel 3 (mesmo visual pixel); a interface é montada ao dar Play.
 //  - Progresso passa a ter 5 puzzles (StoryState, HUD, etiquetas "PUZZLE n DE 5", cortina, "Como jogar").
@@ -14,8 +14,8 @@ using UnityEditor;
 public static partial class SceneSetup
 {
     const string ENUNCIADO_P4 =
-        "Os processos de Cris travaram esperando uns pelos outros: um deadlock. Corte a espera que só existe " +
-        "na cabeça de Cris para quebrar o ciclo e execute. Esperas reais não podem ser cortadas.";
+        "\"Preparar a apresentação\" é grande demais e Cris trava. Divida e conquiste: quebre cada tarefa " +
+        "em partes menores que somem o todo, até tudo caber em 30 minutos (o caso base). Depois, execute a recursão.";
     const string ENUNCIADO_P5 =
         "A memória de Cris está cheia. Faça como o coletor de lixo: a partir de Cris (hoje), marque tudo o que " +
         "ainda é alcançável seguindo as setas. Depois varra: o que não foi marcado é liberado.";
@@ -38,7 +38,7 @@ public static partial class SceneSetup
         Physics.SyncTransforms();
 
         // ---------- Puzzle 4: mesinha com notebook ----------
-        var p4 = Object.FindFirstObjectByType<PuzzleDeadlock>();
+        var p4 = Object.FindFirstObjectByType<PuzzleDividirConquistar>();
         if (p4 == null)
         {
             Vector3 lugar = LugarLivre(PosicoesAEvitar(), 0f);
@@ -55,7 +55,7 @@ public static partial class SceneSetup
             col.isTrigger = true;
             col.center = new Vector3(0f, 0.6f, 0f);
             col.size = new Vector3(0.9f, 1.2f, 0.9f);
-            p4 = raiz.AddComponent<PuzzleDeadlock>();
+            p4 = raiz.AddComponent<PuzzleDividirConquistar>();
             Debug.Log("Puzzle 4: notebook em " + lugar);
         }
         p4.textoPrompt = "Puzzle 4 · Aperte E: Notebook";
@@ -95,7 +95,7 @@ public static partial class SceneSetup
         p5.numeroPuzzle = 5;
 
         // ---------- Painéis 4 e 5 (cópias do painel 3) ----------
-        p4.painel = PainelCopiado(canvasObj.transform, p3.painel, "Painel_Puzzle4", ENUNCIADO_P4, "PUZZLE 4 DE 5 · DEADLOCK");
+        p4.painel = PainelCopiado(canvasObj.transform, p3.painel, "Painel_Puzzle4", ENUNCIADO_P4, "PUZZLE 4 DE 5 · DIVIDIR E CONQUISTAR");
         p5.painel = PainelCopiado(canvasObj.transform, p3.painel, "Painel_Puzzle5", ENUNCIADO_P5, "PUZZLE 5 DE 5 · COLETOR DE LIXO");
         p4.textoFeedback = p4.painel.transform.Find("Feedback").GetComponent<Text>();
         p5.textoFeedback = p5.painel.transform.Find("Feedback").GetComponent<Text>();
@@ -107,7 +107,7 @@ public static partial class SceneSetup
         var hud = Object.FindFirstObjectByType<PuzzleProgressHUD>();
         if (hud != null)
         {
-            hud.nomes = new[] { "Fila de prioridade", "Loop de pensamento", "Firewall social", "Deadlock", "Coletor de lixo" };
+            hud.nomes = new[] { "Fila de prioridade", "Loop de pensamento", "Firewall social", "Dividir e conquistar", "Coletor de lixo" };
             EditorUtility.SetDirty(hud);
         }
         for (int i = 1; i <= 3; i++)

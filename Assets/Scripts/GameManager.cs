@@ -72,6 +72,20 @@ public class GameManager : MonoBehaviour
     public float Tensao { get; private set; }
     /// <summary>Batimentos por minuto atuais (0 quando o coração não está audível).</summary>
     public float BpmAtual => volumeAtual > 0.01f ? bpmAtual : 0f;
+    /// <summary>Segundos sem andar nem interagir (zera ao andar, ao abrir um painel ou ao se acalmar).</summary>
+    public float TempoParado => tempoParado;
+    /// <summary>
+    /// 0 a 1: o quanto a falta de interação já preocupa. Começa a subir logo depois de parar
+    /// (antes do coração ficar audível) e chega a 1 junto com o bpm máximo. Usado pelo coração
+    /// na base de Cris, pelo lembrete do remédio e pelo pet.
+    /// </summary>
+    public float Alarme { get; private set; }
+    /// <summary>1 no instante de cada batida audível, caindo até 0 logo depois.</summary>
+    public float PulsoBatida => pulso;
+
+    [Header("Alarme (coração na base de Cris)")]
+    [Tooltip("Segundos parado até o coração começar a mudar de cor.")]
+    public float segundosAteAlarme = 2f;
 
     private float tempoParado;
     private Vector3 ultimaPosicao;
@@ -85,6 +99,7 @@ public class GameManager : MonoBehaviour
     private float pulso;
     private Vector3 auraBase;
     private float alphaDica;
+    private float proximaBuscaInteragiveis;
 
     void Awake()
     {
@@ -157,8 +172,24 @@ public class GameManager : MonoBehaviour
                 DrenarVontade(drenaPorInerciaPorSegundo * dt);
         }
 
+        float fimAlarme = segundosParaInercia + segundosAteMaximo;
+        float alvoAlarme = jogoTerminado ? 0f : Mathf.Clamp01((tempoParado - segundosAteAlarme) / Mathf.Max(1f, fimAlarme - segundosAteAlarme));
+        Alarme = Mathf.MoveTowards(Alarme, alvoAlarme, dt * (alvoAlarme > Alarme ? 0.5f : 1.2f));
+
         AtualizarBatimentos(dt);
         AtualizarDica(dt, painelAberto);
+    }
+
+    /// <summary>
+    /// Acalma Cris (remédio, respiração, carinho no pet): zera o relógio da inércia, tira o susto e
+    /// desacelera o coração. "quanto" (0 a 1) é o quanto da tensão atual vai embora na hora.
+    /// </summary>
+    public void Acalmar(float quanto)
+    {
+        tempoParado = 0f;
+        susto = 0f;
+        Tensao = Mathf.Max(0f, Tensao - Mathf.Clamp01(quanto));
+        Alarme = Mathf.Max(0f, Alarme - Mathf.Clamp01(quanto));
     }
 
     // ---------- Coração ----------
@@ -260,7 +291,12 @@ public class GameManager : MonoBehaviour
 
     bool AlgumPainelAberto()
     {
-        if (interagiveis == null) return false;
+        // Objetos interativos criados depois do Start (remédio, pet) também contam.
+        if (interagiveis == null || Time.unscaledTime >= proximaBuscaInteragiveis)
+        {
+            interagiveis = FindObjectsByType<Interactable>(FindObjectsSortMode.None);
+            proximaBuscaInteragiveis = Time.unscaledTime + 1f;
+        }
         foreach (var i in interagiveis) if (i != null && i.PainelAberto) return true;
         return false;
     }

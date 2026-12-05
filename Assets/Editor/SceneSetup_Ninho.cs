@@ -20,8 +20,8 @@ public static partial class SceneSetup
         if (cama == null) { Debug.LogError("Cama 'bedSingle' não encontrada."); return; }
 
         // ---------- Cabeceira na parede leste, pé apontando para o meio do quarto ----------
-        // (o modelo Kenney tem a cabeceira no -Z local; com Y = -90 ela fica no +X do mundo)
-        cama.transform.rotation = Quaternion.Euler(0f, -90f, 0f);
+        // (o modelo Kenney tem a cabeceira no +Z local; com Y = 90 ela fica no +X do mundo)
+        cama.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
         Bounds b;
         TentarBounds(cama, out b);
         Vector3 e = cama.transform.localScale;
@@ -67,7 +67,7 @@ public static partial class SceneSetup
     static void MontarNinho(Bounds b, Material[] roupas)
     {
         GameObject cama = GameObject.Find("bedSingle");
-        Vector3 cabeca = cama != null ? cama.transform.rotation * Vector3.back : Vector3.forward;
+        Vector3 cabeca = cama != null ? cama.transform.rotation * Vector3.forward : Vector3.forward;   // cabeceira = +Z local do modelo
         cabeca.y = 0f; cabeca.Normalize();
         bool emX = Mathf.Abs(cabeca.x) > Mathf.Abs(cabeca.z);
         float L = emX ? b.size.x : b.size.z;   // comprimento

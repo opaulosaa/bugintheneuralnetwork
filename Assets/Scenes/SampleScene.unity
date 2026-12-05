@@ -10562,7 +10562,7 @@ MonoBehaviour:
     minutos: 1440
     dependeDe: 
     paraHoje: 1
-  - nome: Estudar para a prova de Redes
+  - nome: Estudar para a prova
     prazo: sexta-feira
     minutos: 5760
     dependeDe: 
@@ -37233,7 +37233,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 0.95
-  m_Text: "Mover Cris: W A S D ou as setas.\nInteragir: tecla E, perto de um objeto. Esc fecha o painel.\nDentro dos puzzles: clique nas op\xE7\xF5es com o mouse.\n\nPuzzle 1 \xB7 Escrivaninha: monte a fila de prioridade de hoje.\nPuzzle 2 \xB7 Mural: fa\xE7a o la\xE7o de pensamento terminar.\nPuzzle 3 \xB7 Celular: ajuste as regras do firewall.\nPuzzle 4 \xB7 Notebook: desfa\xE7a o deadlock.\nPuzzle 5 \xB7 Sacos de lixo: rode o coletor de lixo.\nCada puzzle resolvido arruma uma parte do quarto. Depois dos cinco, abra a Cortina.\n\nA Vontade \xE9 a luz em volta de Cris: sobe quando voc\xEA avan\xE7a e desce com erros. Se ficar muito tempo parado, o cora\xE7\xE3o acelera. Sem pressa, mas siga em frente."
+  m_Text: "Mover Cris: W A S D ou as setas.\nInteragir: tecla E, perto de um objeto. Esc fecha o painel.\nDentro dos puzzles: clique nas op\xE7\xF5es com o mouse.\n\nPuzzle 1 \xB7 Escrivaninha: monte a fila de prioridade de hoje.\nPuzzle 2 \xB7 Mural: fa\xE7a o la\xE7o de pensamento terminar.\nPuzzle 3 \xB7 Celular: ajuste as regras do firewall.\nPuzzle 4 \xB7 Notebook: divida a apresenta\xE7\xE3o at\xE9 caber.\nPuzzle 5 \xB7 Sacos de lixo: rode o coletor de lixo.\nCada puzzle resolvido arruma uma parte do quarto. Depois dos cinco, abra a Cortina.\n\nA Vontade \xE9 a luz em volta de Cris: sobe quando voc\xEA avan\xE7a e desce com erros. Se ficar muito tempo parado, o cora\xE7\xE3o acelera. Sem pressa, mas siga em frente."
 --- !u!222 &902797468
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -40571,7 +40571,7 @@ MonoBehaviour:
   - Fila de prioridade
   - Loop de pensamento
   - Firewall social
-  - Deadlock
+  - Dividir e conquistar
   - Coletor de lixo
 --- !u!114 &984035916
 MonoBehaviour:
@@ -54039,7 +54039,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b3e75afae36043f4da30779a8e36f94e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleDeadlock
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleDividirConquistar
   textoPrompt: "Puzzle 4 \xB7 Aperte E: Notebook"
   interagivel: 1
   painel: {fileID: 2033718530}
@@ -77541,7 +77541,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "PUZZLE 4 DE 5 \xB7 DEADLOCK"
+  m_Text: "PUZZLE 4 DE 5 \xB7 DIVIDIR E CONQUISTAR"
 --- !u!222 &1891590497
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -78442,7 +78442,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 0.95
-  m_Text: "Os processos de Cris travaram esperando uns pelos outros: um deadlock. Corte a espera que s\xF3 existe na cabe\xE7a de Cris para quebrar o ciclo e execute. Esperas reais n\xE3o podem ser cortadas."
+  m_Text: "\"Preparar a apresenta\xE7\xE3o\" \xE9 grande demais e Cris trava. Divida e conquiste: quebre cada tarefa em partes menores que somem o todo, at\xE9 tudo caber em 30 minutos (o caso base). Depois, execute a recurs\xE3o."
 --- !u!222 &1921396640
 CanvasRenderer:
   m_ObjectHideFlags: 0

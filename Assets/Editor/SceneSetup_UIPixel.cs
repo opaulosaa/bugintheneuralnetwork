@@ -7,7 +7,7 @@ using UnityEditor.SceneManagement;
 
 // ======================= UI PIXELADA (menu e caixas dos puzzles) =======================
 // O jogo continua em 3D; só o menu e as caixas (puzzles, cortina bloqueada, final) ganham o visual pixel:
-// fontes pixel (VT323 e Press Start 2P), bordas pixeladas em 9-slice ampliadas 4x sem suavizar,
+// fontes pixel (Jersey 15 e Silkscreen Bold; antes VT323 e Press Start 2P), bordas pixeladas em 9-slice ampliadas 4x sem suavizar,
 // post-its de verdade no puzzle 1, chaves liga/desliga no puzzle 3, scanlines de CRT e animações
 // (caixa "ligando", título digitado, itens caindo em degraus, botão com cursor piscando, erro tremendo).
 // Os sprites ficam em Assets/UI/Pixel (gerados por Tools/gerar_ui_pixel.py). Rodar de novo não duplica nada.
@@ -48,8 +48,8 @@ public static partial class SceneSetup
 
     static bool CarregarUIPixel()
     {
-        fonteTexto = AssetDatabase.LoadAssetAtPath<Font>(UIPX + "Fontes/VT323-Regular.ttf");
-        fonteTitulo = AssetDatabase.LoadAssetAtPath<Font>(UIPX + "Fontes/PressStart2P-Regular.ttf");
+        fonteTexto = AssetDatabase.LoadAssetAtPath<Font>(UIPX + "Fontes/Jersey15-Texto.ttf");
+        fonteTitulo = AssetDatabase.LoadAssetAtPath<Font>(UIPX + "Fontes/Silkscreen-Titulo.ttf");
         sprPainel = Spr("ui_painel"); sprBotao = Spr("ui_botao"); sprBotaoHover = Spr("ui_botao_hover"); sprEtiqueta = Spr("ui_etiqueta");
         sprPostit = Spr("ui_postit"); sprChaveOn = Spr("ui_chave_on"); sprChaveOff = Spr("ui_chave_off"); sprCursor = Spr("ui_cursor");
         sprNeuronio = Spr("ui_neuronio"); sprVinhetaPx = Spr("ui_vinheta");
@@ -133,7 +133,7 @@ public static partial class SceneSetup
         EditorUtility.SetDirty(img);
     }
 
-    // Títulos curtos em caixa alta (rótulos, título do jogo, relógio) usam Press Start 2P; o resto, VT323.
+    // Títulos curtos em caixa alta (rótulos, título do jogo, relógio) usam Silkscreen Bold; o resto, Jersey 15.
     static void FontePixel(Text t, Transform raiz)
     {
         if (t.font == fonteTexto || t.font == fonteTitulo) return;   // já convertido

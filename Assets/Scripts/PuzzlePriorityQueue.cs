@@ -38,7 +38,7 @@ public class PuzzlePriorityQueue : Interactable
         new Tarefa { nome = "Terminar os slides", prazo = "hoje, 23h", minutos = 23 * 60, dependeDe = new[] { 1 } },
         new Tarefa { nome = "Ensaiar a apresentação", prazo = "hoje, 22h", minutos = 22 * 60, dependeDe = new[] { 2 } },
         new Tarefa { nome = "Dormir", prazo = "meia-noite", minutos = 24 * 60 },
-        new Tarefa { nome = "Estudar para a prova de Redes", prazo = "sexta-feira", minutos = 4 * 24 * 60, paraHoje = false },
+        new Tarefa { nome = "Estudar para a prova", prazo = "sexta-feira", minutos = 4 * 24 * 60, paraHoje = false },
     };
     [Tooltip("Em que ordem os post-its aparecem na tela (índices de 'tarefas').")]
     public int[] ordemNaTela = { 5, 3, 0, 4, 1, 2 };
@@ -193,7 +193,7 @@ public class PuzzlePriorityQueue : Interactable
         {
             concluido = true;
             interagivel = false;
-            Feedback("Fila de hoje vazia. A prova de Redes continua na fila, para amanhã. E tudo bem.");
+            Feedback("Fila de hoje vazia. O estudo para a prova continua na fila, para outro dia. E tudo bem.");
             storyState?.ConcluirPuzzle1();
             Invoke(nameof(Fechar), 2.4f);
         }

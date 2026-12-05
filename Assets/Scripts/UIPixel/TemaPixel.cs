@@ -8,8 +8,8 @@ using UnityEngine.UI;
 /// </summary>
 public class TemaPixel : MonoBehaviour
 {
-    public Font fonteTexto;      // VT323
-    public Font fonteTitulo;     // Press Start 2P
+    public Font fonteTexto;      // Jersey 15 (antes VT323)
+    public Font fonteTitulo;     // Silkscreen Bold (antes Press Start 2P)
     public Sprite painel, botao, botaoHover, papel, alfinete, cursor, caixaCodigo;
 
     public Color corTexto = new Color(0.86f, 0.95f, 1f);
@@ -155,17 +155,18 @@ public class TemaPixel : MonoBehaviour
         return Mathf.Min(tx, ty);
     }
 
-    /// <summary>Remove o conteúdo montado antes (para montar de novo sem duplicar).</summary>
+    /// <summary>
+    /// Remove o conteúdo montado antes (para montar de novo sem duplicar). O Conteudo fica dentro de uma
+    /// página com rolagem (RolagemPainel): roda do mouse, barra e teclado.
+    /// </summary>
     public static RectTransform NovoConteudo(Transform painel)
     {
-        Transform velho = painel.Find("Conteudo");
-        if (velho != null) Destroy(velho.gameObject);
-        var rt = Area(painel, "Conteudo", Vector2.zero, Vector2.zero);
+        Transform velho = RolagemPainel.AcharConteudo(painel);
+        if (velho != null) { velho.name = "Conteudo_Velho"; Destroy(velho.gameObject); }
+        RectTransform pagina = RolagemPainel.Garantir(painel);
+        var rt = Area(pagina, "Conteudo", Vector2.zero, Vector2.zero);
         rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
         rt.offsetMin = rt.offsetMax = Vector2.zero;
-        // Fica abaixo das scanlines.
-        Transform sc = painel.Find("Scanlines");
-        if (sc != null) rt.SetSiblingIndex(sc.GetSiblingIndex());
         return rt;
     }
 }
